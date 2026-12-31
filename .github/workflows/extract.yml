@@ -1,0 +1,32 @@
+name: Extract SDK
+on:
+  push:
+    paths:
+      - '.github/workflows/extract.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repository root
+        run: |
+          set -e
+          mkdir -p /tmp/sdk
+          unzip -o security-fortress-open-spec-sdk-2026-12-30.zip -d /tmp/sdk
+          rm -rf /tmp/sdk/__MACOSX
+          count=$(find /tmp/sdk -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ] && [ -d "$(find /tmp/sdk -mindepth 1 -maxdepth 1)" ]; then
+            inner=$(find /tmp/sdk -mindepth 1 -maxdepth 1)
+            cp -a "$inner"/. .
+          else
+            cp -a /tmp/sdk/. .
+          fi
+          rm -f security-fortress-open-spec-sdk-2026-12-30.zip
+          rm -f .github/workflows/extract.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract SDK contents to repository root"
+          git push
