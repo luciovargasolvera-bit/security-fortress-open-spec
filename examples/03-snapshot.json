@@ -1,0 +1,14 @@
+{
+  "spec_version": "0.1.0",
+  "label": "before-checkout",
+  "state": {
+    "cart": {
+      "items": [
+        "book"
+      ]
+    },
+    "total": 20,
+    "payment_status": "pending"
+  },
+  "state_sha256": "3fbaf1c27ad1b663af7c9dc32d93537c24958b7ac82ce963bf43c785c64801c8"
+}

@@ -1,0 +1,47 @@
+{
+  "spec_version": "0.1.0",
+  "snapshot_label": "before-checkout",
+  "target_sha256": "3fbaf1c27ad1b663af7c9dc32d93537c24958b7ac82ce963bf43c785c64801c8",
+  "operations": [
+    {
+      "op": "set",
+      "path": "cart.items",
+      "from": [
+        "book",
+        "pen"
+      ],
+      "to": [
+        "book"
+      ],
+      "irreversible": false
+    },
+    {
+      "op": "delete",
+      "path": "payment_id",
+      "from": "pay_example_001",
+      "irreversible": true,
+      "compensation": "manual/compensation action required; state edit alone does not undo the external effect"
+    },
+    {
+      "op": "set",
+      "path": "payment_status",
+      "from": "paid",
+      "to": "pending",
+      "irreversible": true,
+      "compensation": "manual/compensation action required; state edit alone does not undo the external effect"
+    },
+    {
+      "op": "set",
+      "path": "total",
+      "from": 25,
+      "to": 20,
+      "irreversible": false
+    }
+  ],
+  "requires_confirmation": true,
+  "irreversible_paths": [
+    "payment_id",
+    "payment_status"
+  ],
+  "noop": false
+}

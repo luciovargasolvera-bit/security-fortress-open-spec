@@ -1,0 +1,21 @@
+[
+  {
+    "seq": 0,
+    "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "event": {
+      "type": "sanitize",
+      "decision": "quarantine",
+      "risk_score": 0.95
+    },
+    "event_sha256": "5590b708fe01afd97644608033fe8dafc590b832b2a73a698e2c142382e40edc"
+  },
+  {
+    "seq": 1,
+    "prev_sha256": "5590b708fe01afd97644608033fe8dafc590b832b2a73a698e2c142382e40edc",
+    "event": {
+      "type": "rollback_plan",
+      "requires_confirmation": true
+    },
+    "event_sha256": "17d585f823f7b14acfc5b1a17071176b79fe393bc4e467d42e781e1126f25cf4"
+  }
+]

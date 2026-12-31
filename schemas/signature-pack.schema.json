@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fortress.example/schemas/signature-pack.schema.json",
+  "title": "Fortress Signature Pack",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "pack_name",
+    "signature_count",
+    "signatures"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "pack_name": {
+      "type": "string"
+    },
+    "signature_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "signatures": {
+      "type": "array",
+      "items": {
+        "$ref": "signature.schema.json"
+      }
+    }
+  }
+}

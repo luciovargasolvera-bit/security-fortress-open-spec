@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fortress.example/schemas/signature.schema.json",
+  "title": "Fortress Immunological Signature",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "signature_id",
+    "category",
+    "fingerprint_sha256",
+    "shingle_hashes",
+    "contains_raw_payload"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "signature_id": {
+      "type": "string",
+      "pattern": "^sig_[0-9a-f]{16}$"
+    },
+    "category": {
+      "type": "string"
+    },
+    "fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "shingle_hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{16}$"
+      },
+      "maxItems": 64
+    },
+    "token_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source": {
+      "type": "string"
+    },
+    "contains_raw_payload": {
+      "const": false
+    }
+  }
+}

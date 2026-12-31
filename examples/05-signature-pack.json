@@ -1,0 +1,24 @@
+{
+  "spec_version": "0.1.0",
+  "pack_name": "example-pack",
+  "signature_count": 1,
+  "signatures": [
+    {
+      "spec_version": "0.1.0",
+      "signature_id": "sig_eae6cca01b378cce",
+      "category": "instruction-override",
+      "fingerprint_sha256": "eae6cca01b378ccec4b1adbcebff11f441cc2bdcafd4a4276ac6cfed2b2337fd",
+      "shingle_hashes": [
+        "103bbb9bec2abbfb",
+        "2e4221a7f996a729",
+        "37dc609f7f046718",
+        "5a8650402566c669",
+        "c62a0854099e1ecf",
+        "ccdef781e8b9da1d"
+      ],
+      "token_count": 8,
+      "source": "local",
+      "contains_raw_payload": false
+    }
+  ]
+}

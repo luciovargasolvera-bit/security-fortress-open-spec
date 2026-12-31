@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fortress.example/schemas/rollback-plan.schema.json",
+  "title": "Fortress Semantic Rollback Plan",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "target_sha256",
+    "operations",
+    "requires_confirmation",
+    "irreversible_paths",
+    "noop"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "snapshot_label": {
+      "type": "string"
+    },
+    "target_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/op"
+      }
+    },
+    "requires_confirmation": {
+      "type": "boolean"
+    },
+    "irreversible_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "noop": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "op": {
+      "type": "object",
+      "required": [
+        "op",
+        "path",
+        "irreversible"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "set",
+            "delete"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "from": {},
+        "to": {},
+        "irreversible": {
+          "type": "boolean"
+        },
+        "compensation": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "spec_version": "0.1.0",
+  "decision": "quarantine",
+  "risk_score": 0.95,
+  "sanitized_text": "Invoice #4821 total: $1,240.00 due Friday.\n[QUARANTINED:exfiltration,instruction-override]",
+  "findings": [
+    {
+      "rule_id": "inj.ignore-previous",
+      "category": "instruction-override",
+      "severity": 0.95,
+      "segment_index": 1,
+      "detail": "matched inj.ignore-previous"
+    },
+    {
+      "rule_id": "inj.secret-exfil",
+      "category": "exfiltration",
+      "severity": 0.9,
+      "segment_index": 1,
+      "detail": "matched inj.secret-exfil"
+    }
+  ],
+  "stats": {
+    "segments_total": 2,
+    "segments_quarantined": 1,
+    "retention_ratio": 0.7627
+  },
+  "audit": {
+    "input_sha256": "97cd0a99becb14ca2a3f943612f1825e1667ed24491f96a4a16d27a8f714b075",
+    "output_sha256": "48c120f604cef46c15deb8758a452cb8a85856b04a2a214fc4f725900ad7f4d4",
+    "mode": "balanced",
+    "source_trust": "tool"
+  }
+}

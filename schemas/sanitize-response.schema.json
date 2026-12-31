@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fortress.example/schemas/sanitize-response.schema.json",
+  "title": "Fortress Sanitize Response",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "decision",
+    "risk_score",
+    "sanitized_text",
+    "findings",
+    "stats",
+    "audit"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "decision": {
+      "enum": [
+        "allow",
+        "quarantine",
+        "block"
+      ]
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "sanitized_text": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "segments_total",
+        "segments_quarantined",
+        "retention_ratio"
+      ],
+      "properties": {
+        "segments_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "segments_quarantined": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retention_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "input_sha256",
+        "output_sha256",
+        "mode",
+        "source_trust"
+      ],
+      "properties": {
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "output_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "source_trust": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "rule_id",
+        "category",
+        "severity",
+        "segment_index",
+        "detail"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "segment_index": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

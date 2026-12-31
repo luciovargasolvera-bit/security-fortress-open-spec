@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fortress.example/schemas/snapshot.schema.json",
+  "title": "Fortress State Snapshot",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "label",
+    "state",
+    "state_sha256"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "label": {
+      "type": "string"
+    },
+    "state": {
+      "type": "object"
+    },
+    "state_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

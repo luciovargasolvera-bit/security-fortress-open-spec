@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fortress.example/schemas/sanitize-request.schema.json",
+  "title": "Fortress Sanitize Request",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "text"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "text": {
+      "type": "string"
+    },
+    "source_trust": {
+      "enum": [
+        "system",
+        "developer",
+        "user",
+        "tool",
+        "untrusted"
+      ],
+      "default": "untrusted"
+    },
+    "mode": {
+      "enum": [
+        "strict",
+        "balanced",
+        "audit"
+      ],
+      "default": "balanced"
+    },
+    "redact_secrets": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
