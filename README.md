@@ -4,9 +4,8 @@ Especificación abierta y SDK comunitario gratuito de **Rollback Semántico**
 y **Cirugía de Contexto** para agentes MCP, con **firmas inmunológicas**
 del lado del cliente. Cero dependencias, cero red, cero cuenta.
 
-> **Estado:** paquete local v0.1.0 (2026-12-30). **No publicado** en
-> GitHub, PyPI ni npm. La publicación requiere el sí explícito del autor.
-> Licencia **MIT propuesta** (ver `LICENSE`), pendiente de su aprobación.
+> **Estado:** paquete v0.1.0 (2026-12-30), publicado en GitHub.
+> Licencia **MIT** vigente (ver `LICENSE`).
 
 ## Qué contiene
 
@@ -87,5 +86,4 @@ explícitamente en vez de fingirlo.
 
 ## Licencia
 
-MIT **propuesta** — ver `LICENSE`. Hasta que el autor la apruebe y
-publique, este paquete es un borrador local.
+Licencia **MIT** vigente — ver `LICENSE`.
