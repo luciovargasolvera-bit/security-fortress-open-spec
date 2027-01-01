@@ -1,0 +1,1 @@
+{"aud":"escudo","exp":1767225630,"iat":1767225600,"jti":"01JEXAMPLEJTI0000000001","max":{"amount":100},"params":{"destination":"acct_123"},"sid":"session-7f3a","sub":"support-agent","tool":"pay_invoice"}
